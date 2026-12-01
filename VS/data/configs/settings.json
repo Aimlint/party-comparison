@@ -1,0 +1,10 @@
+{
+  "analysis_batch_size": 24,
+  "data_directory": "A:\\VS\\data",
+  "date_format": "DD MMM YYYY",
+  "theme": "light",
+  "auto_refresh": true,
+  "default_comparison_period_days": 30,
+  "retention_days": 90,
+  "demo_mode": false
+}

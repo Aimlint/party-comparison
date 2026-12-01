@@ -1,0 +1,18 @@
+# Competitor Analysis -- backend
+# Existing Instagram/Facebook scrapers keep their own separate requirements
+# (see ../requirements.txt) -- this file is for the FastAPI platform only.
+
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+pandas==2.3.3
+pyarrow==18.1.0
+python-dotenv==1.0.1
+
+pytest==8.3.4
+httpx==0.28.1
+
+# Used by the independent evaluation/ package (evaluation/config/thresholds.py)
+# for its PASS/WARNING/FAIL thresholds file.
+pyyaml==6.0.3

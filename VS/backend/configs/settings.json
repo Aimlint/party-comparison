@@ -1,0 +1,8 @@
+{
+  "analysis_batch_size": 20,
+  "data_directory": ".",
+  "date_format": "DD MMM YYYY",
+  "theme": "light",
+  "auto_refresh": false,
+  "default_comparison_period_days": 30
+}

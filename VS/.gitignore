@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------------------
+# Secrets -- never commit
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# Scraper login sessions (cookies = a logged-in account)
+ig_session/
+fb_session/
+*.pkl
+cookies*.json
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+backend/.venv/
+.venv-scrapers/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# ---------------------------------------------------------------------------
+# Node / frontend
+# ---------------------------------------------------------------------------
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# ---------------------------------------------------------------------------
+# App data -- local only (scraped posts/comments, analysis output, logs).
+# data/configs/ (the party list) IS committed.
+# ---------------------------------------------------------------------------
+data/raw/
+data/processed/
+data/analysis/
+data/mock/
+logs/
+*.log
+output/
+# Scraper exports (`--excel comments.xlsx`)
+*.xlsx
+
+# Evaluation run output -- regenerable via `python -m evaluation.run`.
+# Ground truth, config, and code are NOT ignored: those are the actual
+# evaluation system, not its output.
+evaluation/reports/*.json
+evaluation/reports/*.csv
+evaluation/regression/baseline/*.json
+evaluation/regression/current/*.json
+
+# ---------------------------------------------------------------------------
+# Editors / OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

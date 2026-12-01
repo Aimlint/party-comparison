@@ -1,0 +1,29 @@
+# Facebook scraper (fb_scraper.py) -- Playwright, driving your system's real
+# Chrome (CHROME_CHANNEL = "chrome" in fb_scraper.py), not a bundled Chromium.
+playwright==1.60.0
+
+# Instagram scraper (ig_scraper.py) -- Selenium + auto-managed chromedriver.
+selenium==4.46.0
+webdriver-manager==4.1.2
+
+# Optional: only needed for `ig_scraper.py scrape --excel out.xlsx`.
+pandas==2.3.3
+openpyxl==3.1.5
+
+# Optional: only needed for `fb_scraper.py scrape --mongo-uri ...` / `mongo-load`.
+pymongo==4.15.0
+
+# Competitor Analysis -- backend
+# Existing Instagram/Facebook scrapers keep their own separate requirements
+# (see ../requirements.txt) -- this file is for the FastAPI platform only.
+
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+pandas==2.3.3
+pyarrow==18.1.0
+python-dotenv==1.0.1
+
+pytest==8.3.4
+httpx==0.28.1

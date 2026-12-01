@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-offwhite text-dark antialiased dark:bg-navy-950 dark:text-silver;
+  font-family: "Poppins", "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Smooth, GPU-friendly transitions everywhere without janky layout
+   animations -- keeps the UI feeling responsive on hover/focus/route
+   changes. */
+button, a, select, input, [role="button"] {
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid #7B4DFF;
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { height: 9px; width: 9px; }
+::-webkit-scrollbar-thumb { background: #D5CCF5; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #B3A4EC; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Shimmer used by loading skeletons -- a cheap, GPU-accelerated background-
+   position sweep reads as "loading fast" instead of a static pulse. */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #EEEAFB 25%, #F7F5FF 37%, #EEEAFB 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.dark .skeleton-shimmer {
+  background: linear-gradient(90deg, #1C1835 25%, #2E2850 37%, #1C1835 63%);
+  background-size: 800px 100%;
+}
+
+/* Route content fade-in so page switches feel smooth instead of an abrupt
+   pop-in once data resolves. */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: fade-in-up 220ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Primary (purple) button: a soft purple glow. */
+.btn-primary-glow { box-shadow: 0 6px 16px rgba(123, 77, 255, 0.35); }
+
+/* Active sidebar item: solid yellow block, ink text (the reference's
+   "Register" button). */
+.nav-active {
+  background: #FFD23F;
+  color: #1E1B3A;
+  box-shadow: 0 4px 12px rgba(30, 27, 58, 0.18);
+}
